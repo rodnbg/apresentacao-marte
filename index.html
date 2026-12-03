@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARTE | Simova</title>
+<meta name="theme-color" content="#004977">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MARTE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  ficha técnica-comercial: direta, sem adjetivos.
+   IDEA   catálogo de referência rápida, uma ficha por modelo.
+   PICTURE foto pequena do módulo ao lado do nome; o conteúdo é a lista.
+   COLOUR Azul Simova base, Amarelo Ouro só para marcar o que é novo no nível.
+   TYPE   Barlow no lugar de DIN. LAYOUT menu fixo, cabeçalho curto, tabela de recursos. */
+:root{color-scheme:light dark;--azul:#004977;--ouro:#CD8600;
+--bg:light-dark(#ffffff,#0d1b26);--alt:light-dark(#f3f6f8,#13283a);
+--ink:light-dark(#313133,#eef2f5);--mid:light-dark(#6D6F72,#b4bcc4);--line:light-dark(#dfe4e9,#24425e);--head:light-dark(#004977,#ffffff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.top .logo img{display:block;height:34px;width:auto}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#dfe9f1;text-decoration:none;font-weight:600;font-size:15px;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a[aria-current=page]{background:#fff;color:var(--azul)}
+.nav a:focus-visible,.btn:focus-visible{outline:3px solid #EDC269;outline-offset:2px}
+.btn{font:600 15px Barlow,Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:0;cursor:pointer;background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);display:none;flex:none}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0 12px;padding-top:6px}.nav{width:100%;margin:0 -6px 4px}.btn{margin-left:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#visao-geral" aria-label="Simova, visão geral"><img src="img/logo-negativo.png" alt="Simova" width="77" height="34"></a>
+    <nav class="nav" aria-label="Modelos MARTE">
+      <a href="#visao-geral">Visão geral</a>
+      <a href="#basico">Básico</a>
+      <a href="#advanced">Advanced</a>
+      <a href="#power-line">Power Line</a>
+      <a href="#master">Master</a>
+    </nav>
+    <button class="btn" id="install" type="button">Instalar app</button>
+  </div>
+</header>
+
+<style>
+.head{border-bottom:4px solid var(--azul);background:var(--alt)}
+:root[data-theme=dark] .head{border-color:var(--ouro)}
+.head .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-top:28px;padding-bottom:24px}
+.head h1{font-size:clamp(30px,4vw,42px);font-weight:700}
+.head .sum{margin:10px 0 0;font-size:18px;max-width:46em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{font-size:14px;font-weight:600;padding:4px 10px;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
+.meta span b{color:var(--head)}
+.head img{width:170px;height:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+@media(max-width:600px){.head .wrap{grid-template-columns:minmax(0,1fr)}.head img{width:130px;grid-row:1;justify-self:start}}
+.sec{padding:28px 0}
+.sec h2{font-size:22px;margin-bottom:12px}
+.sec h2 small{font-size:15px;font-weight:500;color:var(--mid);margin-left:6px}
+.rows{border-top:2px solid var(--azul);margin:0;padding:0;list-style:none}
+:root[data-theme=dark] .rows{border-color:var(--ouro)}
+.rows li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows h3{font-size:17px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rows p{margin:0}
+.rows .req{grid-column:2;font-size:14px;color:var(--mid)}
+.rows .req b{color:var(--ink);font-weight:600}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--ouro);color:#fff;white-space:nowrap}
+.tag.dev{background:#6D6F72}
+.off li{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+.off h3{color:var(--mid);font-weight:600}
+.off p{color:var(--mid)}
+@media(max-width:640px){.rows li,.off li{grid-template-columns:minmax(0,1fr)}.rows .req{grid-column:1}}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:0 20px;margin:0;border-top:2px solid var(--azul)}
+.spec div{padding:10px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-size:13px;color:var(--mid)}
+.spec dd{margin:0;font-weight:600}
+</style>
+
+<main id="app"><div class="wrap"><p>Carregando…</p></div></main>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{background:var(--azul);color:#fff;font-weight:700;position:sticky;top:60px}
+.cmp thead th a{color:#fff}
+.cmp thead th small{display:block;font-weight:500;color:#EDC269;font-size:12px}
+.cmp tbody tr:nth-child(even){background:var(--alt)}
+.cmp .grp td{background:transparent!important;font-weight:700;color:var(--ouro);padding-top:18px;font-size:14px}
+.ok{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--azul);color:#fff}
+:root[data-theme=dark] .ok{background:var(--ouro)}
+.ok svg{width:13px;height:13px}
+.no{color:#97999C}
+.txt{font-size:14px;font-weight:600}
+.intro{margin:0 0 16px;color:var(--mid);max-width:50em}
+@media(max-width:600px){.cmp{font-size:13px;table-layout:fixed}.cmp th:first-child{width:30%}.cmp th,.cmp td{padding:8px 3px;overflow-wrap:anywhere}.cmp thead th{font-size:11.5px;overflow-wrap:normal;top:100px}.txt{font-size:12px}.ok{width:20px;height:20px}}
+.foot{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mid);font-size:13px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.foot img{width:140px;height:auto}
+:root[data-theme=dark] .foot img{content:url(img/logo-negativo.png)}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo-cor.png" alt="Simova" width="140" height="62">
+    <span>Referência interna do comercial · linha MARTE · funcionalidades dependem da instalação e do equipamento.</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<script>
+{
+// t = recurso, d = o que faz, r = requisito ou limite
+const F = {
+  conn:{t:'Transmissão GSM ou Wi-Fi',d:'Envio dos dados pela interface de apontamento ou pelo aparelho coletor (celular).'},
+  gps4:{t:'Localização por GPS',d:'Atualizada a cada envio de dados (rede celular ou Wi-Fi). Com ignição desligada: a cada 4 horas ou quando há movimento.'},
+  gps1:{t:'Localização por GPS',d:'Atualizada a cada envio de dados (rede celular ou Wi-Fi). Com ignição desligada: a cada 1 hora ou quando há movimento.'},
+  vel:{t:'Velocidade',d:'Medida pelo GPS.'},
+  rpmv:{t:'RPM virtual',d:'Detecta o motor em funcionamento pela variação de tensão e registra o RPM como valor fixo programado.',r:'Requer alternador em bom funcionamento. Sem carga correta, não há leitura.'},
+  ignv:{t:'Ignição virtual',d:'Ignição identificada pela variação de tensão quando o motor liga.',r:'Requer alternador em bom funcionamento.'},
+  traj:{t:'Trajeto',d:'Registrado pelo app e vinculado a cada boletim.',r:'Não é tempo real: o trajeto aparece após fechamento e envio do boletim.'},
+  bat:{t:'Saúde da bateria',d:'Acompanha a tensão durante o uso e na partida, comparando com os valores aceitáveis de cada equipamento.'},
+  rpm:{t:'RPM real (pulso ou CAN)',d:'Pulso: sinal do terminal W do alternador ou do painel. CAN: valor exato lido da rede do equipamento (J1939).',r:'Pulso: sem sinal W, a equipe técnica do cliente adapta a ligação no alternador. CAN: requer protocolo J1939 e PGN correta.'},
+  ign:{t:'Ignição liga/desliga',d:'Sinal digital do pós-chave (linha 15). Leitura direta de ignição ligada ou desligada.'},
+  tel:{t:'Telemetria',d:'Velocidade GPS, tempo de ignição ligada, tempo de motor ligado, tempo em movimento e tempo de motor ocioso.'},
+  ws:{t:'Status automático da atividade',d:'Identifica sozinho o estado do equipamento (trabalhando, parado, deslocando) por sensoriamento, acelerômetro ou combinação de velocidade e RPM.',r:'Não se aplica a caminhão basculante e similares.'},
+  rfid:{t:'Identificação do condutor',d:'Leitura de crachá RFID Mifare 13,56 MHz (NFC).'},
+  blockb:{t:'Bloqueio de partida',d:'Impede a partida sem crachá válido. Aviso sonoro (buzzer) ligado até a leitura de um RFID válido.'},
+  block:{t:'Bloqueio de partida',d:'Impede a partida sem crachá válido.'},
+  voz:{t:'Aviso por voz',d:'Mensagens faladas ao operador por alto-falante externo.'},
+  prox:{t:'Alerta de proximidade',d:'Avisa quando equipamentos se aproximam.'},
+  wifi:{t:'Conexão Wi-Fi no módulo',d:'O módulo se conecta diretamente a redes Wi-Fi.'},
+  lora:{t:'Rede LoRa Mesh (915 MHz)',d:'Os módulos repassam dados entre si até um ponto com cobertura. Para locais com pouco sinal GSM.'}
+};
+
+const M = [
+  {id:'basico',name:'Básico',hw:'VL8 ECO',sum:'Localização, velocidade e funcionamento do motor sem ligação elétrica no equipamento (RPM e ignição virtuais).',
+   f:['conn','gps4','vel','rpmv','ignv','traj'],nw:[]},
+  {id:'advanced',name:'Advanced',hw:'VL8 ECO',sum:'RPM e ignição reais, ligados ao equipamento, e telemetria de tempos de uso.',
+   f:['conn','gps4','rpm','ign','tel','traj'],nw:['rpm','ign','tel'],base:'Básico'},
+  {id:'power-line',name:'Power Line',hw:'VL8 FULL',sum:'Advanced mais identificação do condutor por crachá, bloqueio de partida, status automático da atividade e saúde da bateria.',
+   f:['conn','gps4','rpm','ign','tel','traj','ws','rfid','blockb','bat'],nw:['ws','rfid','blockb','bat'],base:'Advanced'},
+  {id:'master',name:'Master',hw:'VL8 FULL',sum:'Power Line mais localização a cada 1 hora com ignição desligada, aviso por voz, alerta de proximidade, Wi-Fi no módulo e rede LoRa Mesh.',
+   f:['conn','gps1','rpm','ign','tel','traj','ws','rfid','block','voz','bat','prox','wifi','lora'],nw:['gps1','voz','prox','wifi','lora'],base:'Power Line'}
+];
+
+const SPEC = [['Alimentação','8 a 40 V'],['Gabinete','IP66 (água e poeira)'],['Memória','1 milhão de registros'],['Bateria interna','1.100 mAh'],
+  ['GNSS','GPS, GLONASS, Galileo'],['Modem','LTE CAT-M1/NB-IoT, fallback 2G'],['Conexões','Wi-Fi 2,4 GHz, Bluetooth'],['SIM','duplo'],
+  ['Acelerômetro','3 eixos'],['Dimensões','11 × 9 × 3 cm, 295 g'],['Temperatura','0 a 65 °C']];
+const SPEC_FULL = [['RFID','13,56 MHz integrado'],['LoRa','915 MHz']];
+
+const row = (k,isNew) => { const x=F[k];
+  return `<li><h3>${x.t}${isNew?'<span class="tag">Novo neste modelo</span>':''}${x.dev?'<span class="tag dev">Em desenvolvimento</span>':''}</h3><p>${x.d}</p>${x.r?`<p class="req"><b>Atenção:</b> ${x.r}</p>`:''}</li>`; };
+
+function model(m,i){
+  // recursos dos modelos acima que este não tem
+  const have=new Set(m.f.map(k=>F[k].t)), seen=new Set(), off=[];
+  M.slice(i+1).forEach(n=>n.f.forEach(k=>{const t=F[k].t; if(!have.has(t)&&!seen.has(t)){seen.add(t);off.push([t,n.name]);}}));
+  const spec=SPEC.concat(m.hw.includes('FULL')?SPEC_FULL:[]).map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
+  return `<section class="head"><div class="wrap"><div>
+      <h1>MARTE ${m.name}</h1>
+      <p class="sum">${m.sum}</p>
+      <div class="meta"><span>Hardware <b>${m.hw}</b></span>${m.base?`<span>Base: <b>${m.base}</b></span>`:''}<span><b>${m.f.length}</b> recursos</span></div>
+    </div><img src="img/vl8.webp" alt="Módulo ${m.hw}" width="360" height="277"></div></section>
+  <div class="wrap">
+    <section class="sec"><h2>O que faz</h2><ul class="rows">${m.f.map(k=>row(k,m.nw.includes(k))).join('')}</ul></section>
+    ${off.length?`<section class="sec"><h2>Não inclui <small>disponível em modelos acima</small></h2><ul class="rows off">${off.map(o=>`<li><h3>${o[0]}</h3><p>a partir do ${o[1]}</p></li>`).join('')}</ul></section>`:''}
+    <section class="sec"><h2>Hardware ${m.hw}</h2><dl class="spec">${spec}</dl></section>
+  </div>`;
+}
+
+function overview(){
+  const ok=`<span class="ok" aria-label="Sim"><svg aria-hidden="true"><use href="#i-check"/></svg></span>`, no=`<span class="no" aria-label="Não">—</span>`;
+  const R=[['Comunicação'],['Transmissão GSM ou Wi-Fi',1,1,1,1],['Localização GPS',1,1,1,1],['Posição com ignição desligada','4 h','4 h','4 h','1 h'],['Trajeto por boletim',1,1,1,1],
+    ['Motor'],['Velocidade GPS',1,1,1,1],['RPM','Virtual','Real','Real','Real'],['Ignição','Virtual','Direta','Direta','Direta'],['Telemetria de tempos de uso',0,1,1,1],['Saúde da bateria',0,0,1,1],
+    ['Operador'],['Status automático da atividade',0,0,1,1],['Identificação por crachá RFID',0,0,1,1],['Bloqueio de partida',0,0,1,1],['Aviso ao operador',0,0,'Buzzer','Voz'],['Alerta de proximidade',0,0,0,1],
+    ['Conectividade'],['Wi-Fi no módulo',0,0,0,1],['Rede LoRa Mesh',0,0,0,1],['Hardware','ECO','ECO','FULL','FULL']];
+  const cell=v=>v===1?ok:v===0?no:`<span class="txt">${v}</span>`;
+  return `<section class="head"><div class="wrap"><div><h1>Linha MARTE</h1><p class="sum">Quatro configurações. Cada modelo inclui o anterior e acrescenta recursos. Toque no nome para ver a ficha completa.</p></div></div></section>
+  <div class="wrap"><div class="sec"><table class="cmp"><thead><tr><th>Recurso</th>${M.map((m,i)=>`<th><a href="#${m.id}">${m.name}</a><small>${m.hw}</small></th>`).join('')}</tr></thead>
+  <tbody>${R.map(r=>r.length===1?`<tr class="grp"><td colspan="5">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+
+const app=document.getElementById('app'), links=[...document.querySelectorAll('.nav a')];
+function route(){
+  const h=(location.hash||'#visao-geral').slice(1), i=M.findIndex(m=>m.id===h), cur=i>=0?h:'visao-geral';
+  app.innerHTML = i>=0 ? model(M[i],i) : overview();
+  links.forEach(a=>{ if(a.hash==='#'+cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const on=links.find(a=>a.hash==='#'+cur); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  document.title = i>=0 ? `MARTE ${M[i].name} | Simova` : 'MARTE | Simova';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route); route();
+
+let deferred=null; const ib=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display='inline-flex';});
+ib.addEventListener('click',async()=>{ if(!deferred) return; deferred.prompt(); try{await deferred.userChoice;}catch(e){} deferred=null; ib.style.display='none'; });
+if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){} }
+}
+</script>
+</body>
+</html>

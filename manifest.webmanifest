@@ -1,0 +1,16 @@
+{
+  "name": "MARTE | Simova",
+  "short_name": "MARTE",
+  "description": "Apresentação comercial dos modelos MARTE: Básico, Advanced, Power Line e Master.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#004977",
+  "theme_color": "#004977",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
