@@ -55,6 +55,7 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
       <a href="#advanced">Advanced</a>
       <a href="#power-line">Power Line</a>
       <a href="#master">Master</a>
+      <a href="#hardware">Hardware</a>
     </nav>
     <button class="btn" id="install" type="button">Instalar app</button>
   </div>
@@ -93,6 +94,36 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
 .spec dd{margin:0;font-weight:600}
 </style>
 
+
+<style>
+.devs{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.devs figure{margin:0;text-align:center;font-size:13px;font-weight:600;color:var(--head)}
+.devs img{width:120px;height:auto;display:block;margin:0 auto 4px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.hw{width:100%;border-collapse:collapse;font-size:15px}
+.hw th,.hw td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.hw thead th{background:var(--azul);color:#fff;position:sticky;top:60px;font-weight:700}
+.hw thead th small{display:block;font-weight:500;color:#EDC269;font-size:12px}
+.hw tbody td:first-child{font-weight:600;color:var(--head);width:22%}
+.hw tbody tr:nth-child(even){background:var(--alt)}
+.hw .grp td{background:transparent!important;font-weight:700;color:var(--ouro);padding-top:18px;font-size:14px}
+.hw .na{color:#97999C}
+.hw .yes{font-weight:600}
+.notes{font-size:14px;color:var(--mid);margin:14px 0 0;padding-left:18px}
+.notes li{margin:4px 0}
+.ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.ver div{border:1px solid var(--line);border-top:3px solid var(--azul);border-radius:6px;padding:12px 14px}
+.ver h3{font-size:16px;margin-bottom:6px}
+.ver p{margin:0;font-size:15px}
+@media(max-width:700px){
+ .hw thead{display:none}
+ .hw tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+ .hw td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}
+ .hw tbody td:first-child{display:block;width:auto;font-size:16px;padding-bottom:4px}
+ .hw td[data-l]::before{content:attr(data-l);font-size:13px;font-weight:700;color:var(--mid)}
+ .hw .grp td{display:block}
+ .devs img{width:90px}
+}
+</style>
 <main id="app"><div class="wrap"><p>Carregando…</p></div></main>
 
 <style>
@@ -182,7 +213,58 @@ function model(m,i){
   <div class="wrap">
     <section class="sec"><h2>O que faz</h2><ul class="rows">${m.f.map(k=>row(k,m.nw.includes(k))).join('')}</ul></section>
     ${off.length?`<section class="sec"><h2>Não inclui <small>disponível em modelos acima</small></h2><ul class="rows off">${off.map(o=>`<li><h3>${o[0]}</h3><p>a partir do ${o[1]}</p></li>`).join('')}</ul></section>`:''}
-    <section class="sec"><h2>Hardware ${m.hw}</h2><dl class="spec">${spec}</dl></section>
+    <section class="sec"><h2>Hardware ${m.hw} <small><a href="#hardware">ver dados completos do fabricante</a></small></h2><dl class="spec">${spec}</dl></section>
+  </div>`;
+}
+
+// Hardware: dados do fabricante. Colunas: VL6, VL8 ECO, VL8 FULL. '' = não informado / não se aplica.
+const HWC = [{n:'VL6',img:'vl6.webp',sub:'versões CAN BT e FULL'},{n:'VL8 ECO',img:'vl8.webp',sub:'Básico e Advanced'},{n:'VL8 FULL',img:'vl8.webp',sub:'Power Line e Master'}];
+const HW = [
+  ['Geral'],
+  ['Alimentação','8 a 40 V','8 a 40 V','8 a 40 V'],
+  ['Consumo (12 V)','200 mA carregando a bateria; 45 mA com bateria carregada; 0,4 mA em modo sleep','',''],
+  ['Bateria interna','1.100 mAh','1.100 mAh','1.100 mAh'],
+  ['Gabinete','IP66 (água e poeira)','IP66 (água e poeira)','IP66 (água e poeira)'],
+  ['Dimensões e peso','','11 × 9 × 3 cm · 295 g','11 × 9 × 3 cm · 295 g'],
+  ['Temperatura de operação','','0 a 65 °C com bateria; −20 a 85 °C sem bateria','0 a 65 °C com bateria; −20 a 85 °C sem bateria'],
+  ['Cabos','1 cabo de 8 vias','8 vias (alimentação, entradas, saídas, CAN1) + 4 vias (áudio, CAN2) · 1,4 m','8 vias (alimentação, entradas, saídas, CAN1) + 4 vias (áudio, CAN2) · 1,4 m'],
+  ['Memória','Flash de 4 Mb (32 Mb na versão M+) · processador Cortex-M0 32 bits','Flash de 128 Mb · até 1 milhão de registros','Flash de 128 Mb · até 1 milhão de registros'],
+  ['Comunicação'],
+  ['Rede celular','4G LTE Cat-M1 e NB-IoT, com fallback 2G','4G LTE Cat-M1 e NB-IoT, com fallback 2G','4G LTE Cat-M1 e NB-IoT, com fallback 2G'],
+  ['Bandas','Cat-M1: B1, B2, B3, B5, B8, B28 · 2G: 850/900/1800/1900 MHz','4G: B28 (700 MHz) ativa de fábrica; B1, B2, B3, B5, B8 habilitáveis · 2G: 850/900/1800/1900 MHz','4G: B28 (700 MHz) ativa de fábrica; B1, B2, B3, B5, B8 habilitáveis · 2G: 850/900/1800/1900 MHz'],
+  ['SIM card','Duplo (Mini-SIM 2FF)','Duplo (Mini-SIM 2FF)','Duplo (Mini-SIM 2FF)'],
+  ['GNSS','GPS, GLONASS, Galileo e QZSS · 99 canais de aquisição, 33 de rastreamento','GPS, GLONASS, Galileo e QZSS · sensibilidade −167 dBm · 99/33 canais','GPS, GLONASS, Galileo e QZSS · sensibilidade −167 dBm · 99/33 canais'],
+  ['Bluetooth','Clássico (porta serial)','Clássico serial v4.2 ou BLE v5.2, conforme a placa','Clássico serial v4.2 ou BLE v5.2, conforme a placa'],
+  ['Wi-Fi','Não','2,4 GHz (802.11 b/g/n)','2,4 GHz (802.11 b/g/n)'],
+  ['Rede LoRa Mesh','Não','Não','Sim, 915 MHz (saltos de frequência)'],
+  ['Antenas','GSM, GNSS e Bluetooth internas','GSM, GNSS, Wi-Fi e Bluetooth internas','GSM, GNSS, Wi-Fi, Bluetooth, LoRa e RFID internas'],
+  ['Entradas e saídas'],
+  ['Entradas','Até 4 (IN0 a IN3); IN0 digital, analógica ou ignição','Até 5 (IN0 a IN4); IN0 digital, analógica (0 a 30 V) ou ignição','Até 5 (IN0 a IN4); IN0 digital, analógica (0 a 30 V) ou ignição'],
+  ['Leitura de pulsos','2 entradas, só na versão FULL','2 entradas (IN1 e IN2, com a CAN1 desligada)','2 entradas (IN1 e IN2, com a CAN1 desligada)'],
+  ['Saídas','2 em coletor aberto (até 400 mA)','2 em coletor aberto (até 400 mA)','2 em coletor aberto (até 400 mA)'],
+  ['Rede CAN','1: por fio (versão CAN BT) ou indutiva com VirCAN (versão FULL)','2 portas por fio; CAN1 com leitura OBD2 e varredura de PGNs; ou indutiva com VirCAN','2 portas por fio; CAN1 com leitura OBD2 e varredura de PGNs; ou indutiva com VirCAN'],
+  ['Serial TTL','1 porta','1 porta (1200 a 115200 bps)','1 porta (1200 a 115200 bps)'],
+  ['OneWire','Sim (iButton ou sensor de temperatura)','Sim (iButton ou sensor de temperatura)','Sim (iButton ou sensor de temperatura)'],
+  ['Acelerômetro','3 eixos','3 eixos','3 eixos'],
+  ['Leitor RFID integrado','Não','Não','Sim, 13,56 MHz'],
+  ['Saída de áudio','Não','1 saída amplificada de 3 W','1 saída amplificada de 3 W']
+];
+
+function hardware(){
+  const esc=v=>v===''?'<span class="na">—</span>':v==='Não'?'<span class="na">Não</span>':v;
+  return `<section class="head"><div class="wrap"><div>
+      <h1>Hardware</h1>
+      <p class="sum">Dados técnicos do fabricante dos módulos usados no MARTE.</p>
+    </div><div class="devs">${HWC.map(c=>`<figure><img src="img/${c.img}" alt="Módulo ${c.n}" width="340" height="292">${c.n}</figure>`).join('')}</div></div></section>
+  <div class="wrap">
+    <section class="sec"><table class="hw"><thead><tr><th>Item</th>${HWC.map(c=>`<th>${c.n}<small>${c.sub}</small></th>`).join('')}</tr></thead>
+    <tbody>${HW.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td data-l="${HWC[i].n}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <ul class="notes"><li>— = não informado pelo fabricante.</li><li>VL8 ECO e VL8 FULL usam o mesmo gabinete; o FULL acrescenta LoRa e leitor RFID.</li></ul></section>
+    <section class="sec"><h2>Versões do VL6</h2><div class="ver">
+      <div><h3>VL6 CAN BT</h3><p>Lê a rede CAN por fio. Não lê pulsos (IN1 e IN2 ficam dedicadas à CAN).</p></div>
+      <div><h3>VL6 FULL</h3><p>Lê pulsos em 2 entradas. Sem leitura de CAN.</p></div>
+      <div><h3>VL6 FULL + VirCAN</h3><p>Lê a CAN por indução, com o periférico VirCAN. IN1 e IN2 ficam dedicadas ao VirCAN.</p></div>
+    </div></section>
   </div>`;
 }
 
@@ -200,11 +282,11 @@ function overview(){
 
 const app=document.getElementById('app'), links=[...document.querySelectorAll('.nav a')];
 function route(){
-  const h=(location.hash||'#visao-geral').slice(1), i=M.findIndex(m=>m.id===h), cur=i>=0?h:'visao-geral';
-  app.innerHTML = i>=0 ? model(M[i],i) : overview();
+  const h=(location.hash||'#visao-geral').slice(1), i=M.findIndex(m=>m.id===h), cur=i>=0||h==='hardware'?h:'visao-geral';
+  app.innerHTML = i>=0 ? model(M[i],i) : h==='hardware' ? hardware() : overview();
   links.forEach(a=>{ if(a.hash==='#'+cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const on=links.find(a=>a.hash==='#'+cur); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
-  document.title = i>=0 ? `MARTE ${M[i].name} | Simova` : 'MARTE | Simova';
+  document.title = i>=0 ? `MARTE ${M[i].name} | Simova` : h==='hardware' ? 'Hardware | MARTE' : 'MARTE | Simova';
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route); route();
