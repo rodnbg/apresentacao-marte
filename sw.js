@@ -1,5 +1,7 @@
 // Service worker do app MARTE: guarda as páginas para uso sem internet.
-const CACHE = 'marte-apresentacao-v2';
+// Página (index.html): busca primeiro na rede, para mostrar sempre a versão nova;
+// sem internet, usa a cópia guardada. Imagens e demais arquivos: cópia guardada primeiro.
+const CACHE = 'marte-apresentacao-v8';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './img/vl8.webp', './img/vl6.webp', './img/logo-negativo.png',
@@ -18,15 +20,24 @@ self.addEventListener('activate', e => {
   );
 });
 
+const save = (req, res) => {
+  if (res.ok && new URL(req.url).origin === location.origin) {
+    const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy));
+  }
+  return res;
+};
+
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const page = req.mode === 'navigate' || /\/(index\.html)?$/.test(new URL(req.url).pathname);
+  if (page) {
+    e.respondWith(fetch(req, {cache: 'no-store'}).then(res => save(req, res))
+      .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html'))));
+    return;
+  }
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      if (res.ok && new URL(e.request.url).origin === location.origin) {
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-      }
-      return res;
-    }).catch(() => caches.match('./index.html')))
+    caches.match(req).then(hit => hit || fetch(req).then(res => save(req, res))
+      .catch(() => caches.match('./index.html')))
   );
 });

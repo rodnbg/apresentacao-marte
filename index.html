@@ -55,6 +55,7 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
       <a href="#advanced">Advanced</a>
       <a href="#power-line">Power Line</a>
       <a href="#master">Master</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#hardware">Hardware</a>
     </nav>
     <button class="btn" id="install" type="button">Instalar app</button>
@@ -123,6 +124,19 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
  .hw .grp td{display:block}
  .devs img{width:90px}
 }
+.legacy{margin:14px 0 0;font-size:15px;color:var(--mid);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.req2{margin-top:8px!important;font-size:14px!important;color:var(--mid)}
+.req2 b{color:var(--ink)}
+.sec h2 .tag{vertical-align:middle;margin-left:6px}
+.rows a,.notes a,.intro a{color:var(--head)}
+.tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:2px solid var(--azul)}
+.tabs button{font:700 16px Barlow,Arial,sans-serif;padding:10px 18px;border:0;border-radius:6px 6px 0 0;background:var(--alt);color:var(--head);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--azul);color:#fff}
+.tabs button:focus-visible{outline:3px solid #EDC269;outline-offset:2px}
+.cmp td .tag{white-space:normal}
+.legacy-box{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #6D6F72;border-radius:6px;background:var(--alt);font-size:15px}
+.legacy-box a{color:var(--head)}
+.preview{background:#CD8600;color:#fff;text-align:center;font-weight:700;padding:6px;font-size:14px}
 </style>
 <main id="app"><div class="wrap"><p>Carregando…</p></div></main>
 
@@ -158,38 +172,39 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
 
 <script>
 {
-// t = recurso, d = o que faz, r = requisito ou limite
+// t = recurso, d = o que faz, r = requisito ou limite, chk = texto a confirmar
 const F = {
-  conn:{t:'Transmissão GSM ou Wi-Fi',d:'Envio dos dados pela interface de apontamento ou pelo aparelho coletor (celular).'},
-  gps4:{t:'Localização por GPS',d:'Atualizada a cada envio de dados (rede celular ou Wi-Fi). Com ignição desligada: a cada 4 horas ou quando há movimento.'},
-  gps1:{t:'Localização por GPS',d:'Atualizada a cada envio de dados (rede celular ou Wi-Fi). Com ignição desligada: a cada 1 hora ou quando há movimento.'},
+  gsm:{t:'Rede celular (GSM)',d:'O módulo envia os dados direto pela rede 4G (Cat-M1/NB-IoT), com fallback 2G.'},
+  bt:{t:'Bluetooth com os apps Simova',d:'Conversa com a interface de apontamento ou com o celular coletor, que também podem enviar os dados por Wi-Fi.'},
+  gps4:{t:'Localização por GPS',d:'Posição registrada a cada evento de percurso: a cada 500 m, a cada 30 s ou numa curva. Com ignição desligada: a cada 4 horas ou quando há movimento.',r:'<a href="#como-funciona">Como a posição é registrada</a>'},
+  gps1:{t:'Localização por GPS',d:'Posição registrada a cada evento de percurso: a cada 500 m, a cada 30 s ou numa curva. Com ignição desligada: a cada 1 hora ou quando há movimento.',r:'<a href="#como-funciona">Como a posição é registrada</a>'},
   vel:{t:'Velocidade',d:'Medida pelo GPS.'},
-  rpmv:{t:'RPM virtual',d:'Detecta o motor em funcionamento pela variação de tensão e registra o RPM como valor fixo programado.',r:'Requer alternador em bom funcionamento. Sem carga correta, não há leitura.'},
-  ignv:{t:'Ignição virtual',d:'Ignição identificada pela variação de tensão quando o motor liga.',r:'Requer alternador em bom funcionamento.'},
-  traj:{t:'Trajeto',d:'Registrado pelo app e vinculado a cada boletim.',r:'Não é tempo real: o trajeto aparece após fechamento e envio do boletim.'},
-  bat:{t:'Saúde da bateria',d:'Acompanha a tensão durante o uso e na partida, comparando com os valores aceitáveis de cada equipamento.'},
-  rpm:{t:'RPM real (pulso ou CAN)',d:'Pulso: sinal do terminal W do alternador ou do painel. CAN: valor exato lido da rede do equipamento (J1939).',r:'Pulso: sem sinal W, a equipe técnica do cliente adapta a ligação no alternador. CAN: requer protocolo J1939 e PGN correta.'},
-  ign:{t:'Ignição liga/desliga',d:'Sinal digital do pós-chave (linha 15). Leitura direta de ignição ligada ou desligada.'},
+  rpmv:{t:'RPM virtual',d:'Detecta o motor em funcionamento pela variação de tensão e registra o RPM como valor fixo (1234). Serve para o horímetro de motor.',r:'Requer alternador em bom funcionamento. Não mostra faixas de RPM. <a href="#como-funciona">Virtual, pulso ou CAN</a>'},
+  ignv:{t:'Ignição virtual',d:'Ignição identificada pela variação de tensão quando o motor liga.',r:'Chave ligada com motor desligado não conta como ignição ligada. Requer alternador em bom funcionamento.'},
+  traj:{t:'Trajeto do boletim',d:'O app mostra o trajeto do boletim filtrando as posições pelo horário de início e de fim do boletim.',r:'Não é tempo real e o trajeto não fica gravado no boletim: é uma consulta pelo horário.'},
+  bat:{t:'Saúde da bateria',d:'Acompanha a tensão em repouso e com o motor ligado, comparando com os valores aceitáveis da bateria e do alternador.'},
+  rpm:{t:'RPM real (pulso ou CAN)',d:'Mostra as faixas de RPM em trabalho e em marcha lenta. Pulso: sinal do terminal W do alternador ou do painel. CAN: valor lido da rede do equipamento.',r:'Pulso: sem sinal W, a equipe técnica do cliente adapta o alternador. CAN: depende do que o equipamento publica na rede. <a href="#como-funciona">Leitura da rede CAN</a>'},
+  ign:{t:'Ignição física',d:'Sinal do pós-chave (linha 15). Registra ignição ligada mesmo com o motor desligado (ex.: ar-condicionado ou carregador em uso).'},
   tel:{t:'Telemetria',d:'Velocidade GPS, tempo de ignição ligada, tempo de motor ligado, tempo em movimento e tempo de motor ocioso.'},
-  ws:{t:'Status automático da atividade',d:'Identifica sozinho o estado do equipamento (trabalhando, parado, deslocando) por sensoriamento, acelerômetro ou combinação de velocidade e RPM.',r:'Não se aplica a caminhão basculante e similares.'},
+  ws:{t:'Status automático da atividade',d:'Identifica sozinho se o equipamento está trabalhando, parado ou deslocando: por acelerômetro, por sensor ou pela combinação de velocidade e RPM.',r:'Não se aplica a caminhão basculante e similares. <a href="#como-funciona">Tipos de sensoriamento</a>'},
   rfid:{t:'Identificação do condutor',d:'Leitura de crachá RFID Mifare 13,56 MHz (NFC).'},
   blockb:{t:'Bloqueio de partida',d:'Impede a partida sem crachá válido. Aviso sonoro (buzzer) ligado até a leitura de um RFID válido.'},
   block:{t:'Bloqueio de partida',d:'Impede a partida sem crachá válido.'},
   voz:{t:'Aviso por voz',d:'Mensagens faladas ao operador por alto-falante externo.'},
   prox:{t:'Alerta de proximidade',d:'Avisa quando equipamentos se aproximam.'},
-  wifi:{t:'Conexão Wi-Fi no módulo',d:'O módulo se conecta diretamente a redes Wi-Fi.'},
+  wifi:{t:'Wi-Fi no módulo',d:'O módulo se conecta diretamente a redes Wi-Fi.'},
   lora:{t:'Rede LoRa Mesh (915 MHz)',d:'Os módulos repassam dados entre si até um ponto com cobertura. Para locais com pouco sinal GSM.'}
 };
 
 const M = [
-  {id:'basico',name:'Básico',hw:'VL8 ECO',sum:'Localização, velocidade e funcionamento do motor sem ligação elétrica no equipamento (RPM e ignição virtuais).',
-   f:['conn','gps4','vel','rpmv','ignv','traj'],nw:[]},
-  {id:'advanced',name:'Advanced',hw:'VL8 ECO',sum:'RPM e ignição reais, ligados ao equipamento, e telemetria de tempos de uso.',
-   f:['conn','gps4','rpm','ign','tel','traj'],nw:['rpm','ign','tel'],base:'Básico'},
+  {id:'basico',name:'Básico',hw:'VL8 ECO',vl6:true,sum:'Localização, velocidade e funcionamento do motor sem ligação elétrica no equipamento (RPM e ignição virtuais).',
+   f:['gsm','bt','wifi','gps4','vel','rpmv','ignv','traj'],nw:[]},
+  {id:'advanced',name:'Advanced',hw:'VL8 ECO',vl6:true,sum:'RPM e ignição reais, ligados ao equipamento, e telemetria de tempos de uso.',
+   f:['gsm','bt','wifi','gps4','vel','rpm','ign','tel','traj'],nw:['rpm','ign','tel'],base:'Básico'},
   {id:'power-line',name:'Power Line',hw:'VL8 FULL',sum:'Advanced mais identificação do condutor por crachá, bloqueio de partida, status automático da atividade e saúde da bateria.',
-   f:['conn','gps4','rpm','ign','tel','traj','ws','rfid','blockb','bat'],nw:['ws','rfid','blockb','bat'],base:'Advanced'},
-  {id:'master',name:'Master',hw:'VL8 FULL',sum:'Power Line mais localização a cada 1 hora com ignição desligada, aviso por voz, alerta de proximidade, Wi-Fi no módulo e rede LoRa Mesh.',
-   f:['conn','gps1','rpm','ign','tel','traj','ws','rfid','block','voz','bat','prox','wifi','lora'],nw:['gps1','voz','prox','wifi','lora'],base:'Power Line'}
+   f:['gsm','bt','wifi','gps4','vel','rpm','ign','tel','traj','ws','rfid','blockb','bat'],nw:['ws','rfid','blockb','bat'],base:'Advanced'},
+  {id:'master',name:'Master',hw:'VL8 FULL',sum:'Power Line mais localização a cada 1 hora com ignição desligada, aviso por voz, alerta de proximidade e rede LoRa Mesh.',
+   f:['gsm','bt','wifi','lora','gps1','vel','rpm','ign','tel','traj','ws','rfid','block','voz','bat','prox'],nw:['lora','gps1','voz','prox'],base:'Power Line'}
 ];
 
 const SPEC = [['Alimentação','8 a 40 V'],['Gabinete','IP66 (água e poeira)'],['Memória','1 milhão de registros'],['Bateria interna','1.100 mAh'],
@@ -197,11 +212,14 @@ const SPEC = [['Alimentação','8 a 40 V'],['Gabinete','IP66 (água e poeira)'],
   ['Acelerômetro','3 eixos'],['Dimensões','11 × 9 × 3 cm, 295 g'],['Temperatura','0 a 65 °C']];
 const SPEC_FULL = [['RFID','13,56 MHz integrado'],['LoRa','915 MHz']];
 
+const ok=`<span class="ok" aria-label="Sim"><svg aria-hidden="true"><use href="#i-check"/></svg></span>`, no=`<span class="no" aria-label="Não">—</span>`;
+const cell=v=>v===1?ok:v===0?no:v==='?'?'<span class="tag dev">a confirmar</span>':`<span class="txt">${v}</span>`;
+const DESC='<span class="tag dev">Descontinuado</span>';
+
 const row = (k,isNew) => { const x=F[k];
-  return `<li><h3>${x.t}${isNew?'<span class="tag">Novo neste modelo</span>':''}${x.dev?'<span class="tag dev">Em desenvolvimento</span>':''}</h3><p>${x.d}</p>${x.r?`<p class="req"><b>Atenção:</b> ${x.r}</p>`:''}</li>`; };
+  return `<li><h3>${x.t}${isNew?'<span class="tag">Novo neste modelo</span>':''}${x.chk?'<span class="tag dev">A confirmar</span>':''}</h3><p>${x.d}</p>${x.r?`<p class="req"><b>Atenção:</b> ${x.r}</p>`:''}</li>`; };
 
 function model(m,i){
-  // recursos dos modelos acima que este não tem
   const have=new Set(m.f.map(k=>F[k].t)), seen=new Set(), off=[];
   M.slice(i+1).forEach(n=>n.f.forEach(k=>{const t=F[k].t; if(!have.has(t)&&!seen.has(t)){seen.add(t);off.push([t,n.name]);}}));
   const spec=SPEC.concat(m.hw.includes('FULL')?SPEC_FULL:[]).map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('');
@@ -213,20 +231,20 @@ function model(m,i){
   <div class="wrap">
     <section class="sec"><h2>O que faz</h2><ul class="rows">${m.f.map(k=>row(k,m.nw.includes(k))).join('')}</ul></section>
     ${off.length?`<section class="sec"><h2>Não inclui <small>disponível em modelos acima</small></h2><ul class="rows off">${off.map(o=>`<li><h3>${o[0]}</h3><p>a partir do ${o[1]}</p></li>`).join('')}</ul></section>`:''}
-    <section class="sec"><h2>Hardware ${m.hw} <small><a href="#hardware">ver dados completos do fabricante</a></small></h2><dl class="spec">${spec}</dl></section>
+    <section class="sec"><h2>Hardware ${m.hw} <small><a href="#hardware">ver dados completos do fabricante</a></small></h2><dl class="spec">${spec}</dl>
+    ${m.vl6?`<p class="legacy">${DESC} Instalações existentes com <b>VL6</b> (CAN BT ou FULL) também atendem este modelo, mas sem Wi-Fi no módulo. <a href="#visao-geral">Comparar hardwares</a></p>`:''}</section>
   </div>`;
 }
 
-// Hardware: dados do fabricante. Colunas: VL6, VL8 ECO, VL8 FULL. '' = não informado / não se aplica.
-const HWC = [{n:'VL6',img:'vl6.webp',sub:'versões CAN BT e FULL'},{n:'VL8 ECO',img:'vl8.webp',sub:'Básico e Advanced'},{n:'VL8 FULL',img:'vl8.webp',sub:'Power Line e Master'}];
+const HWC = [{n:'VL6',img:'vl6.webp',sub:'CAN BT e FULL · descontinuado'},{n:'VL8 ECO',img:'vl8.webp',sub:'Básico e Advanced'},{n:'VL8 FULL',img:'vl8.webp',sub:'Power Line e Master'}];
 const HW = [
   ['Geral'],
   ['Alimentação','8 a 40 V','8 a 40 V','8 a 40 V'],
-  ['Consumo (12 V)','200 mA carregando a bateria; 45 mA com bateria carregada; 0,4 mA em modo sleep','',''],
+  ['Consumo (12 V)','200 mA carregando a bateria; 45 mA com bateria carregada; 0,4 mA em modo sleep','330 mA carregando a bateria; 100 mA com bateria carregada; 0,4 mA em modo sleep','330 mA carregando a bateria; 100 mA com bateria carregada; 0,4 mA em modo sleep'],
   ['Bateria interna','1.100 mAh','1.100 mAh','1.100 mAh'],
   ['Gabinete','IP66 (água e poeira)','IP66 (água e poeira)','IP66 (água e poeira)'],
-  ['Dimensões e peso','','11 × 9 × 3 cm · 295 g','11 × 9 × 3 cm · 295 g'],
-  ['Temperatura de operação','','0 a 65 °C com bateria; −20 a 85 °C sem bateria','0 a 65 °C com bateria; −20 a 85 °C sem bateria'],
+  ['Dimensões e peso','11 × 9 × 3 cm · 295 g','11 × 9 × 3 cm · 295 g','11 × 9 × 3 cm · 295 g'],
+  ['Temperatura de operação','0 a 65 °C com bateria; −20 a 85 °C sem bateria','0 a 65 °C com bateria; −20 a 85 °C sem bateria','0 a 65 °C com bateria; −20 a 85 °C sem bateria'],
   ['Cabos','1 cabo de 8 vias','8 vias (alimentação, entradas, saídas, CAN1) + 4 vias (áudio, CAN2) · 1,4 m','8 vias (alimentação, entradas, saídas, CAN1) + 4 vias (áudio, CAN2) · 1,4 m'],
   ['Memória','Flash de 4 Mb (32 Mb na versão M+) · processador Cortex-M0 32 bits','Flash de 128 Mb · até 1 milhão de registros','Flash de 128 Mb · até 1 milhão de registros'],
   ['Comunicação'],
@@ -259,8 +277,8 @@ function hardware(){
   <div class="wrap">
     <section class="sec"><table class="hw"><thead><tr><th>Item</th>${HWC.map(c=>`<th>${c.n}<small>${c.sub}</small></th>`).join('')}</tr></thead>
     <tbody>${HW.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td data-l="${HWC[i].n}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <ul class="notes"><li>— = não informado pelo fabricante.</li><li>VL8 ECO e VL8 FULL usam o mesmo gabinete; o FULL acrescenta LoRa e leitor RFID.</li></ul></section>
-    <section class="sec"><h2>Versões do VL6</h2><div class="ver">
+    <ul class="notes"><li>— = não informado pelo fabricante (Wiki e datasheet consultados em 08/12/2026). Dimensões, peso e temperatura do VL6 iguais aos do VL8, conforme o P&D.</li><li>VL6 descontinuado: atende instalações existentes de Básico e Advanced.</li><li>VL8 ECO e VL8 FULL usam o mesmo gabinete; o FULL acrescenta LoRa e leitor RFID.</li></ul></section>
+    <section class="sec"><h2>Versões do VL6 ${DESC}</h2><div class="ver">
       <div><h3>VL6 CAN BT</h3><p>Lê a rede CAN por fio. Não lê pulsos (IN1 e IN2 ficam dedicadas à CAN).</p></div>
       <div><h3>VL6 FULL</h3><p>Lê pulsos em 2 entradas. Sem leitura de CAN.</p></div>
       <div><h3>VL6 FULL + VirCAN</h3><p>Lê a CAN por indução, com o periférico VirCAN. IN1 e IN2 ficam dedicadas ao VirCAN.</p></div>
@@ -268,25 +286,79 @@ function hardware(){
   </div>`;
 }
 
-function overview(){
-  const ok=`<span class="ok" aria-label="Sim"><svg aria-hidden="true"><use href="#i-check"/></svg></span>`, no=`<span class="no" aria-label="Não">—</span>`;
-  const R=[['Comunicação'],['Transmissão GSM ou Wi-Fi',1,1,1,1],['Localização GPS',1,1,1,1],['Posição com ignição desligada','4 h','4 h','4 h','1 h'],['Trajeto por boletim',1,1,1,1],
-    ['Motor'],['Velocidade GPS',1,1,1,1],['RPM','Virtual','Real','Real','Real'],['Ignição','Virtual','Direta','Direta','Direta'],['Telemetria de tempos de uso',0,1,1,1],['Saúde da bateria',0,0,1,1],
-    ['Operador'],['Status automático da atividade',0,0,1,1],['Identificação por crachá RFID',0,0,1,1],['Bloqueio de partida',0,0,1,1],['Aviso ao operador',0,0,'Buzzer','Voz'],['Alerta de proximidade',0,0,0,1],
-    ['Conectividade'],['Wi-Fi no módulo',0,0,0,1],['Rede LoRa Mesh',0,0,0,1],['Hardware','ECO','ECO','FULL','FULL']];
-  const cell=v=>v===1?ok:v===0?no:`<span class="txt">${v}</span>`;
-  return `<section class="head"><div class="wrap"><div><h1>Linha MARTE</h1><p class="sum">Quatro configurações. Cada modelo inclui o anterior e acrescenta recursos. Toque no nome para ver a ficha completa.</p></div></div></section>
-  <div class="wrap"><div class="sec"><table class="cmp"><thead><tr><th>Recurso</th>${M.map((m,i)=>`<th><a href="#${m.id}">${m.name}</a><small>${m.hw}</small></th>`).join('')}</tr></thead>
-  <tbody>${R.map(r=>r.length===1?`<tr class="grp"><td colspan="5">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+// Como funciona: explicações vindas do material antigo do P&D (Presentation-Fabio.pptx e Modelos_MARTE.pptx)
+function how(){
+  const card=(h,p,a)=>`<div><h3>${h}</h3><p>${p}</p>${a?`<p class="req2"><b>Limite:</b> ${a}</p>`:''}</div>`;
+  return `<section class="head"><div class="wrap"><div><h1>Como funciona</h1><p class="sum">Respostas para as perguntas mais comuns do cliente: de onde vem cada dado e por que um equipamento entrega uma informação e outro não.</p></div></div></section>
+  <div class="wrap">
+    <section class="sec" id="gps"><h2>Registro de posição (GPS)</h2>
+      <p class="intro">A posição é <b>registrada</b> a cada evento de percurso e <b>enviada</b> na próxima transmissão. A regra (eventos 21 e 22): a cada 500 m percorridos, a cada 30 s ou quando o equipamento faz uma curva. Com a ignição desligada, a posição é atualizada a cada 4 horas (1 hora no Master) ou quando há movimento.</p></section>
+    <section class="sec"><h2>RPM: virtual, pulso ou CAN</h2><div class="ver">
+      ${card('Virtual','Sem ligação no equipamento. O módulo percebe o motor ligado pela tensão do alternador (12,5 a 14 V em 12 V; 24,5 a 28 V em 24 V) e grava RPM fixo em 1234. Serve para o horímetro de motor.','Não mostra faixas de RPM. Depende do alternador em bom estado.')}
+      ${card('Pulso','Um fio lê o sinal pulsado do terminal W do alternador ou do painel. O módulo é calibrado para mostrar o mesmo valor do conta-giros. Mostra faixas de RPM em trabalho e em marcha lenta.','Sem sinal pulsado e sem terminal W, a equipe técnica do cliente precisa adaptar o alternador.')}
+      ${card('CAN','O valor vem da própria eletrônica do equipamento, pela rede CAN. É o mais preciso e não precisa de calibragem.','Depende do equipamento ter rede CAN compatível e publicar o RPM (veja abaixo).')}
+    </div></section>
+    <section class="sec"><h2>Ignição: virtual ou física</h2><div class="ver">
+      ${card('Virtual','O módulo sinaliza ignição ligada quando o motor liga e o alternador eleva a tensão. Permite separar boletins por período de ignição.','Chave ligada com motor desligado não é registrada como ignição.')}
+      ${card('Física','Um fio no pós-chave (linha 15). A ignição é registrada assim que a chave é virada, mesmo sem motor. Mostra uso de acessórios com motor desligado (ar-condicionado, carregador) e tem horímetro de ignição.')}
+    </div></section>
+    <section class="sec"><h2>Leitura da rede CAN</h2>
+      <p class="intro">Os módulos MARTE leem a rede CAN no padrão <b>SAE J1939</b>. Para isso, o equipamento precisa ter uma rede CAN compatível e publicar nela a informação desejada (PGN). Por isso um equipamento entrega RPM e horímetro e outro não: cada fabricante decide o que publica na rede.</p>
+      <ul class="rows">
+        <li><h3>Dados possíveis</h3><p>RPM, velocidade, temperatura do motor, horímetro do motor, distância total, consumo total de combustível, índice de economia e pressão do óleo, conforme o equipamento.</p></li>
+        <li><h3>Quando o dado não aparece</h3><p>O equipamento não tem rede CAN J1939, não publica aquela informação ou usa uma PGN fora do padrão.</p></li>
+        <li><h3>Quando não pode cortar os fios</h3><p>Alguns equipamentos não permitem derivar os cabos da rede CAN. Nesses casos a leitura é por indução, com o periférico VirCAN, sem decapar os fios.</p></li>
+      </ul></section>
+    <section class="sec"><h2>Status automático da atividade</h2><div class="ver">
+      ${card('Acelerômetro','Escavadeira hidráulica, retroescavadeira e pá carregadeira. Detecta o giro da máquina sem sensor externo.')}
+      ${card('Sensor fotoelétrico','Motoniveladora e trator de esteira. Um feixe de luz detecta o movimento do implemento.')}
+      ${card('Sensor indutivo','Caminhão-pipa e implementos (sob consulta). Detecta o acionamento de alavancas metálicas.')}
+      ${card('Sem sensor','O módulo usa velocidade e RPM. Acima de 10 km/h (configurável) o movimento conta como deslocamento.')}
+    </div><p class="intro" style="margin-top:12px">Um movimento contínuo de mais de 10 segundos muda o estado para trabalhando; uma pausa de mais de 10 segundos muda para parado. Variações mais curtas não mudam o estado.</p></section>
+    <section class="sec"><h2>Saúde da bateria e do alternador</h2>
+      <ul class="rows">
+        <li><h3>Bateria</h3><p>Em repouso, a tensão deve ficar entre 12,2 e 12,6 V. Abaixo disso, a bateria pode estar com problema.</p></li>
+        <li><h3>Alternador</h3><p>Com o motor ligado, a tensão deve ficar entre 13,7 e 14,7 V. Acima ou abaixo, o alternador pode estar com defeito e comprometer a bateria.</p></li>
+      </ul><p class="notes">Valores para sistemas de 12 V; em 24 V, os limites são proporcionais.</p></section>
+  </div>`;
 }
 
+function overview(){
+  const tbl=(head,rows,cols)=>`<table class="cmp"><thead><tr><th>Item</th>${head}</tr></thead>
+    <tbody>${rows.map(r=>r.length===1?`<tr class="grp"><td colspan="${cols+1}">${r[0]}</td></tr>`:`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  // Visão do produto: o que cada modelo MARTE entrega (integração dos itens)
+  const P=[['Conectividade'],['Rede celular (GSM)',1,1,1,1],['Bluetooth com os apps Simova',1,1,1,1],['Wi-Fi no módulo',1,1,1,1],['Rede LoRa Mesh',0,0,0,1],
+    ['Localização'],['Localização GPS',1,1,1,1],['Posição com ignição desligada','a cada 4 h','a cada 4 h','a cada 4 h','a cada 1 h'],['Trajeto do boletim (por horário)',1,1,1,1],['Velocidade GPS',1,1,1,1],
+    ['Motor'],['RPM','Virtual','Pulso ou CAN','Pulso ou CAN','Pulso ou CAN'],['Ignição','Virtual','Física','Física','Física'],['Telemetria de tempos de uso',0,1,1,1],['Saúde da bateria',0,0,1,1],
+    ['Operador'],['Status automático da atividade',0,0,1,1],['Identificação por crachá RFID',0,0,1,1],['Bloqueio de partida',0,0,1,1],['Aviso ao operador',0,0,'Buzzer','Voz'],['Alerta de proximidade',0,0,0,1]];
+  // Visão do hardware: o que cada módulo oferece, nos mesmos grupos
+  // ST1 (Simova Track 1): coluna pronta, oculta até a engenharia enviar os documentos. Para mostrar: SHOW_ST1 = true.
+  const SHOW_ST1=false;
+  const H0=[['Situação'],['Linha','<span class="tag dev">Descontinuado</span>','Em linha','Em linha','?'],['Modelos MARTE','Básico e Advanced (instalações existentes)','Básico e Advanced','Power Line e Master','?'],
+    ['Conectividade'],['Rede celular (GSM)',1,1,1,0],['Bluetooth','Clássico','Clássico ou BLE','Clássico ou BLE','?'],['Wi-Fi no módulo',0,1,1,1],['Rede LoRa Mesh',0,0,1,'?'],
+    ['Localização'],['GPS',1,1,1,'?'],['Acelerômetro (3 eixos)',1,1,1,'?'],
+    ['Motor'],['Entrada de ignição física',1,1,1,'?'],['Leitura de pulso (RPM)','Só versão FULL',1,1,'?'],['Rede CAN','1 porta (CAN BT) ou VirCAN','2 portas ou VirCAN','2 portas ou VirCAN','?'],
+    ['Operador'],['Leitor RFID integrado',0,0,1,'?'],['Saída de áudio (voz)',0,1,1,'?'],['Saídas para bloqueio e buzzer',1,1,1,'?']];
+  const H=H0.map(r=>r.length===1||SHOW_ST1?r:r.slice(0,4));
+  const pHead=M.map(m=>`<th><a href="#${m.id}">${m.name}</a><small>${m.hw}</small></th>`).join('');
+  const hHead=[['VL6','CAN BT e FULL'],['VL8 ECO','versão ECO'],['VL8 FULL','com LoRa e RFID'],['ST1','Simova Track 1']].slice(0,SHOW_ST1?4:3).map(c=>`<th>${c[0]}<small>${c[1]}</small></th>`).join('');
+  return `<section class="head"><div class="wrap"><div><h1>Linha MARTE</h1><p class="sum">Duas visões: o <b>produto</b> MARTE, que junta hardware, instalação e integração em quatro modelos, e o <b>hardware</b>, o que cada módulo oferece. Toque no nome do modelo para ver a ficha completa.</p></div></div></section>
+  <div class="wrap"><div class="sec">
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="p">Produto MARTE</button><button role="tab" aria-selected="false" data-v="h">Hardware</button></div>
+    <div class="view" data-v="p"><p class="legacy-box">${DESC} <span><b>VL6:</b> instalações existentes atendem Básico e Advanced, mas <b>sem Wi-Fi no módulo</b>. A tabela abaixo vale para o VL8. <a href="#" data-go="h">Comparar hardwares</a></span></p>${tbl(pHead,P,4)}<p class="notes">Cada modelo inclui o anterior. RPM e ignição dependem da instalação: veja <a href="#como-funciona">Como funciona</a>.</p></div>
+    <div class="view" data-v="h" hidden>${tbl(hHead,H,SHOW_ST1?4:3)}<p class="notes">VL6: descontinuado, atende instalações existentes.${SHOW_ST1?' ST1: dados a confirmar com o P&D.':''} Dados completos dos módulos em <a href="#hardware">Hardware</a>.</p></div>
+  </div></div>`;
+}
+function tabs(){ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b)); document.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v); }); document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault(); document.querySelector(`.tabs button[data-v=${a.dataset.go}]`).click();}); }
+
+const PAGES={hardware:[hardware,'Hardware | MARTE'],'como-funciona':[how,'Como funciona | MARTE']};
 const app=document.getElementById('app'), links=[...document.querySelectorAll('.nav a')];
 function route(){
-  const h=(location.hash||'#visao-geral').slice(1), i=M.findIndex(m=>m.id===h), cur=i>=0||h==='hardware'?h:'visao-geral';
-  app.innerHTML = i>=0 ? model(M[i],i) : h==='hardware' ? hardware() : overview();
+  const h=(location.hash||'#visao-geral').slice(1), i=M.findIndex(m=>m.id===h), cur=i>=0||PAGES[h]?h:'visao-geral';
+  app.innerHTML = i>=0 ? model(M[i],i) : PAGES[h] ? PAGES[h][0]() : overview(); tabs();
   links.forEach(a=>{ if(a.hash==='#'+cur) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const on=links.find(a=>a.hash==='#'+cur); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
-  document.title = i>=0 ? `MARTE ${M[i].name} | Simova` : h==='hardware' ? 'Hardware | MARTE' : 'MARTE | Simova';
+  document.title = i>=0 ? `MARTE ${M[i].name} | Simova` : PAGES[h] ? PAGES[h][1] : 'MARTE | Simova';
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route); route();
