@@ -351,12 +351,12 @@ function overview(){
     ['Motor'],['Entrada de ignição física',1,1,1,'?'],['Leitura de pulso (RPM)','Só versão FULL',1,1,'?'],['Rede CAN','1 porta (CAN BT) ou VirCAN','2 portas ou VirCAN','2 portas ou VirCAN','?'],
     ['Operador'],['Leitor RFID integrado',0,0,1,'?'],['Saída de áudio (voz)',0,1,1,'?'],['Saídas para bloqueio e buzzer',1,1,1,'?']];
   const H=H0.map(r=>r.length===1||SHOW_ST1?r:r.slice(0,4));
-  const pHead=M.map(m=>`<th><a href="#${m.id}">${m.name}</a><small>${m.hw}</small></th>`).join('');
+  const pHead=M.map(m=>`<th><a href="#${m.id}">${m.name}</a><small>${m.hw}${m.vl6?' · VL6 CAN/FULL':''}</small></th>`).join('');
   const hHead=[['VL6','CAN BT e FULL'],['VL8 ECO','versão ECO'],['VL8 FULL','com LoRa e RFID'],['ST1','Simova Track 1']].slice(0,SHOW_ST1?4:3).map(c=>`<th>${c[0]}<small>${c[1]}</small></th>`).join('');
   return `<section class="head"><div class="wrap"><div><h1>Linha MARTE</h1><p class="sum">Duas visões: o <b>produto</b> MARTE, que junta hardware, instalação e integração em quatro modelos, e o <b>hardware</b>, o que cada módulo oferece. Toque no nome do modelo para ver a ficha completa.</p></div></div></section>
   <div class="wrap"><div class="sec">
     <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="p">Produto MARTE</button><button role="tab" aria-selected="false" data-v="h">Hardware</button></div>
-    <div class="view" data-v="p"><p class="legacy-box">${DESC} <span><b>VL6:</b> instalações existentes atendem Básico e Advanced, mas <b>sem Wi-Fi no módulo</b>. A tabela abaixo vale para o VL8. <a href="#" data-go="h">Comparar hardwares</a></span></p>${tbl(pHead,P,4)}<p class="notes">Cada modelo inclui o anterior. RPM e ignição dependem da instalação: veja <a href="#como-funciona">Como funciona</a>.</p></div>
+    <div class="view" data-v="p"><p class="legacy-box">${DESC} <span><b>VL6:</b> a atualização de firmware foi descontinuada.</span></p>${tbl(pHead,P,4)}<p class="notes">Cada modelo inclui o anterior. RPM e ignição dependem da instalação: veja <a href="#como-funciona">Como funciona</a>.</p></div>
     <div class="view" data-v="h" hidden>${tbl(hHead,H,SHOW_ST1?4:3)}<p class="notes">VL6: descontinuado, atende instalações existentes.${SHOW_ST1?' ST1: dados a confirmar com o P&D.':''} Dados completos dos módulos em <a href="#hardware">Hardware</a>.</p></div>
   </div></div>`;
 }
