@@ -1,7 +1,7 @@
 // Service worker do app MARTE: guarda as páginas para uso sem internet.
 // Página (index.html): busca primeiro na rede, para mostrar sempre a versão nova;
 // sem internet, usa a cópia guardada. Imagens e demais arquivos: cópia guardada primeiro.
-const CACHE = 'marte-apresentacao-v8';
+const CACHE = 'marte-apresentacao-v10';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './img/vl8.webp', './img/vl6.webp', './img/logo-negativo.png',

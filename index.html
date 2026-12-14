@@ -55,6 +55,7 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
       <a href="#advanced">Advanced</a>
       <a href="#power-line">Power Line</a>
       <a href="#master">Master</a>
+      <a href="#celulares">Celulares</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#hardware">Hardware</a>
     </nav>
@@ -134,6 +135,16 @@ h1,h2,h3{line-height:1.1;margin:0;color:var(--head)}
 .tabs button[aria-selected=true]{background:var(--azul);color:#fff}
 .tabs button:focus-visible{outline:3px solid #EDC269;outline-offset:2px}
 .cmp td .tag{white-space:normal}
+.pspec td.min{font-weight:700;color:var(--head)}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.phone{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-top:3px solid var(--azul);border-radius:6px;padding:14px 16px;color:var(--head)}
+.phone h3{font-size:17px}.phone p{margin:2px 0 0;color:var(--mid);font-size:14px}.phone .ok{margin-left:auto;flex:none}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin-top:14px;max-width:260px}
+.fnode{display:block;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);text-align:center}
+.fnode b{display:block;color:var(--head);font-size:15px}.fnode small{display:block;color:var(--mid);font-size:12px;line-height:1.2}
+.fnode.end{background:var(--azul);border-color:var(--azul)}.fnode.end b,.fnode.end small{color:#fff}
+.farrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--mid);padding:2px 0}
+.farrow::before{content:'↓';font-size:18px;line-height:1;color:var(--ouro)}
 .legacy-box{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid #6D6F72;border-radius:6px;background:var(--alt);font-size:15px}
 .legacy-box a{color:var(--head)}
 .preview{background:#CD8600;color:#fff;text-align:center;font-weight:700;padding:6px;font-size:14px}
@@ -351,7 +362,50 @@ function overview(){
 }
 function tabs(){ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b)); document.querySelectorAll('.view').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v); }); document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault(); document.querySelector(`.tabs button[data-v=${a.dataset.go}]`).click();}); }
 
-const PAGES={hardware:[hardware,'Hardware | MARTE'],'como-funciona':[how,'Como funciona | MARTE']};
+// Celulares homologados: interface e coletor
+const PHONES=[['Samsung Galaxy A06','Interface e coletor'],['Samsung Galaxy A07','Interface e coletor']];
+// Especificação mínima: [item, mínimo exigido, Galaxy A06, Galaxy A07] (versões 4G vendidas no Brasil)
+const PSPEC=[
+  ['Processador','Octa-core, a partir de 2,0 GHz','MediaTek Helio G85, octa-core até 2,0 GHz','MediaTek Helio G99, octa-core até 2,2 GHz'],
+  ['Memória RAM','4 GB','4 GB','4 GB ou 8 GB'],
+  ['Armazenamento','128 GB','128 GB (microSD até 1 TB)','128 GB ou 256 GB (microSD até 2 TB)'],
+  ['Sistema','Android 14 ou superior','Android 14','Android 15'],
+  ['Rede celular','4G, dual chip (nano-SIM)','4G, dual chip','4G, dual chip'],
+  ['Wi-Fi','Wi-Fi 5 (802.11 a/b/g/n/ac), 2,4 e 5 GHz','Wi-Fi 5, 2,4 e 5 GHz','Wi-Fi 5, 2,4 e 5 GHz'],
+  ['Bluetooth','5.3','5.3','5.3'],
+  ['Localização','GPS, GLONASS, Galileo e BeiDou','GPS, GLONASS, Galileo e BeiDou','GPS, GLONASS, Galileo e BeiDou'],
+  ['Bateria','5.000 mAh','5.000 mAh','5.000 mAh'],
+  ['Tela','6,7" HD+','6,7" HD+','6,7" HD+'],
+  ['Conector','USB-C','USB-C','USB-C'],
+  ['Proteção','—','—','IP54 (respingos e poeira)']];
+const phoneIco=`<svg viewBox="0 0 40 64" width="40" height="64" aria-hidden="true"><rect x="2" y="2" width="36" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="7" y="9" width="26" height="40" rx="2" fill="currentColor" opacity=".18"/><circle cx="20" cy="55" r="2.5" fill="currentColor"/></svg>`;
+const node=(t,s,cls)=>`<span class="fnode ${cls||''}"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>`;
+const arrow=t=>`<span class="farrow"><span>${t||''}</span></span>`;
+function phones(){
+  return `<section class="head"><div class="wrap"><div><h1>Celulares homologados</h1><p class="sum">Modelos aprovados para usar como interface de apontamento e como coletor nos projetos MARTE.</p></div></div></section>
+  <div class="wrap">
+    <section class="sec"><h2>Modelos</h2><div class="phones">${PHONES.map(p=>`<div class="phone">${phoneIco}<div><h3>${p[0]}</h3><p>${p[1]}</p></div><span class="ok" aria-label="Homologado"><svg aria-hidden="true"><use href="#i-check"/></svg></span></div>`).join('')}</div></section>
+    <section class="sec"><h2>Especificações mínimas <small>padrão para outros aparelhos</small></h2>
+      <p class="intro">Baseadas nos modelos homologados. Outro celular só deve ser usado se atender a todos os itens da coluna "Mínimo exigido".</p>
+      <table class="hw pspec"><thead><tr><th>Item</th><th>Mínimo exigido<small>padrão Simova</small></th><th>Galaxy A06<small>homologado</small></th><th>Galaxy A07<small>homologado</small></th></tr></thead>
+      <tbody>${PSPEC.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((v,i)=>`<td data-l="${['Mínimo','A06','A07'][i]}"${i===0?' class="min"':''}>${v==='—'?'<span class="na">—</span>':v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <ul class="notes"><li>Dados do fabricante (Samsung) para as versões 4G vendidas no Brasil. As versões 5G dos dois modelos também atendem ao mínimo.</li></ul></section>
+    <section class="sec"><h2>Os dois papéis do celular</h2>
+      <ul class="rows">
+        <li><h3>Interface</h3><p>Celular onde o operador ou motorista faz login e aponta as atividades. Pode ser usada de dois jeitos:</p>
+          <p class="req"><b>Associada ao equipamento:</b> fica no equipamento, e todos os operadores ou motoristas que trabalham nele fazem login nesse celular.<br><b>Associada ao operador ou motorista:</b> fica com a pessoa, que escolhe no app o equipamento em que está trabalhando.</p></li>
+        <li><h3>Coletor</h3><p>Celular que se conecta às interfaces, "puxa" os dados apontados e transmite pela rede Wi-Fi ou GSM.</p></li>
+      </ul></section>
+    <section class="sec"><h2>Formas de montar o projeto</h2><div class="ver">
+      <div><h3>Interface + coletor</h3><p>As interfaces registram os apontamentos e o coletor reúne os dados e envia. Só o coletor precisa transmitir.</p>
+        <span class="flow">${node('Interfaces','no equipamento ou com o operador')}${arrow('dados')}${node('Coletor','puxa os dados')}${arrow('Wi-Fi ou GSM')}${node('Simova','sistema','end')}</span></div>
+      <div><h3>Somente interface</h3><p>Cada celular transmite os próprios dados. Por isso, <b>todos os celulares precisam ter chip GSM</b>.</p>
+        <span class="flow">${node('Interface','com chip GSM')}${arrow('GSM')}${node('Simova','sistema','end')}</span></div>
+    </div></section>
+  </div>`;
+}
+
+const PAGES={celulares:[phones,'Celulares | MARTE'],hardware:[hardware,'Hardware | MARTE'],'como-funciona':[how,'Como funciona | MARTE']};
 const app=document.getElementById('app'), links=[...document.querySelectorAll('.nav a')];
 function route(){
   const h=(location.hash||'#visao-geral').slice(1), i=M.findIndex(m=>m.id===h), cur=i>=0||PAGES[h]?h:'visao-geral';
